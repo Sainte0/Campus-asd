@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "init-db": "node scripts/init-db.js",
+    "init-db": "node scripts/init-db.cjs",
     "create-student": "node scripts/create-student.js"
   },
   "dependencies": {

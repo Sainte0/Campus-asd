@@ -34,6 +34,8 @@ npm run dev                  # http://localhost:3000
 | `EVENTBRITE_API_KEY` | Token de la API de Eventbrite |
 | `EVENTBRITE_EVENT_ID` | Evento del que se toman los inscriptos |
 | `EVENTBRITE_ORGANIZATION_ID` | Organización de Eventbrite |
+| `ADMIN_EMAIL` | Email del admin que crea `npm run init-db` (solo para ese script) |
+| `ADMIN_PASSWORD` | Contraseña de ese admin; sin estas dos el script falla |
 
 ## Scripts
 
