@@ -45,7 +45,7 @@ npm run dev                  # http://localhost:3000
 | `npm run build` / `npm start` | Build y servidor de producción |
 | `npm run lint` | ESLint |
 | `npm run init-db` | Inicializa la base |
-| `npm run create-student` | Crea un alumno a mano |
+| `npm run create-student -- <email> "<nombre>" <contraseña>` | Crea o actualiza un alumno a mano (también toma `STUDENT_EMAIL`, `STUDENT_NAME`, `STUDENT_PASSWORD`) |
 
 ## Estructura
 

@@ -6,6 +6,15 @@ if (!process.env.MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
 }
 
+// Uso: npm run create-student -- <email> "<nombre>" <contraseña>
+// o con STUDENT_EMAIL, STUDENT_NAME y STUDENT_PASSWORD en el entorno.
+const [email = process.env.STUDENT_EMAIL, name = process.env.STUDENT_NAME, password = process.env.STUDENT_PASSWORD] = process.argv.slice(2);
+if (!email || !name || !password) {
+  console.error('Faltan datos del alumno. Uso: npm run create-student -- <email> "<nombre>" <contraseña>');
+  console.error('(o definí STUDENT_EMAIL, STUDENT_NAME y STUDENT_PASSWORD)');
+  process.exit(1);
+}
+
 const userSchema = new mongoose.Schema({
   email: {
     type: String,
@@ -36,20 +45,19 @@ async function createStudent() {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
-    // Crear usuario estudiante de prueba
-    const studentPassword = await bcrypt.hash('student123', 10);
+    // Crear o actualizar el alumno
     await User.findOneAndUpdate(
-      { email: 'student@campus.com' },
+      { email },
       {
-        email: 'student@campus.com',
-        password: studentPassword,
-        name: 'Estudiante de Prueba',
+        email,
+        password: await bcrypt.hash(password, 10),
+        name,
         role: 'student',
       },
       { upsert: true, new: true }
     );
 
-    console.log('Estudiante creado correctamente');
+    console.log(`Alumno ${email} creado/actualizado`);
     process.exit(0);
   } catch (error) {
     console.error('Error al crear el estudiante:', error);
