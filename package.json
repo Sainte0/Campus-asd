@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "init-db": "node scripts/init-db.cjs",
-    "create-student": "node scripts/create-student.js"
+    "create-student": "node scripts/create-student.cjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.5.0",
