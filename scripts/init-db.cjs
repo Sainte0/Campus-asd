@@ -6,6 +6,12 @@ if (!process.env.MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
 }
 
+const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  console.error('Faltan ADMIN_EMAIL y/o ADMIN_PASSWORD en .env.local: no se crea un admin con credenciales por defecto.');
+  process.exit(1);
+}
+
 const userSchema = new mongoose.Schema({
   email: {
     type: String,
@@ -36,12 +42,12 @@ async function initDB() {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
-    // Crear usuario administrador por defecto
-    const adminPassword = await bcrypt.hash('admin123', 10);
+    // Crear o actualizar el usuario administrador inicial
+    const adminPassword = await bcrypt.hash(ADMIN_PASSWORD, 10);
     await User.findOneAndUpdate(
-      { email: 'admin@campus.com' },
+      { email: ADMIN_EMAIL },
       {
-        email: 'admin@campus.com',
+        email: ADMIN_EMAIL,
         password: adminPassword,
         name: 'Administrador',
         role: 'admin',
