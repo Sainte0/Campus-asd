@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campus ASD
 
-## Getting Started
+Campus virtual en Next.js para un programa de formación. Los alumnos se inscriben por Eventbrite, se sincronizan solos al campus y acceden al material de su comisión; los administradores gestionan secciones, archivos y solicitudes de alta.
 
-First, run the development server:
+**Demo:** https://campus-asd.vercel.app
+
+## Qué hace
+
+- **Alumnos:** login, vista de su comisión y descarga del material de cada sección.
+- **Inscripción con Eventbrite:** webhook y sincronización manual (`/api/sync/eventbrite`, `/api/sync-students`) que crean o actualizan alumnos a partir de los asistentes del evento.
+- **Solicitudes de alta:** formulario de registro con aprobación o rechazo desde el panel.
+- **Panel de administración:** secciones y contenidos, subida de archivos, exportación de alumnos, blanqueo de contraseña.
+
+## Stack
+
+Next.js 14 (App Router) · TypeScript · NextAuth · MongoDB + Mongoose · Cloudinary · Eventbrite API · Tailwind CSS · Vercel
+
+## Levantar en local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # completar las variables
+npm run init-db              # crea la base y el admin inicial
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Variables de entorno
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Para qué |
+|---|---|
+| `MONGODB_URI` | Conexión a MongoDB |
+| `NEXTAUTH_SECRET` | Firma de las sesiones |
+| `NEXTAUTH_URL` | URL base de la app |
+| `EVENTBRITE_API_KEY` | Token de la API de Eventbrite |
+| `EVENTBRITE_EVENT_ID` | Evento del que se toman los inscriptos |
+| `EVENTBRITE_ORGANIZATION_ID` | Organización de Eventbrite |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` / `npm start` | Build y servidor de producción |
+| `npm run lint` | ESLint |
+| `npm run init-db` | Inicializa la base |
+| `npm run create-student` | Crea un alumno a mano |
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/          páginas (alumno, admin, login) y rutas de API
+lib/          conexión a MongoDB, cliente de Eventbrite, lógica de alumnos
+models/       modelos de Mongoose (User, Section, StudentRequest, Message)
+scripts/      utilidades de base de datos
+```
